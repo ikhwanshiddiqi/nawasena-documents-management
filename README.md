@@ -1,56 +1,104 @@
-# Nawasena CI4 Website
+# Nawasena - Sistem Informasi Perkara Pengadilan
 
-A CodeIgniter 4 web application for the Nawasena project.
+Aplikasi web CodeIgniter 4 untuk manajemen dan publikasi perkara pengadilan (civil & criminal cases), berita, dan informasi pengadilan secara komprehensif.
 
-## Features
+## Fitur Utama
 
-- Built with CodeIgniter 4
-- MVC architecture
-- Database integration
-- Clean and maintainable project structure
+### Frontend (Public)
 
-## Requirements
+- Halaman utama dengan berita terkini
+- Daftar putusan pengadilan (perkara perdata & pidana)
+- Pencarian putusan berdasarkan jenis perkara
+- Publikasi berita dan artikel
+- Halaman profil/tentang kami
+- Halaman kontak
+- Kategori dan tag untuk organisasi konten
 
-- PHP 8.0 or newer
+### Backend (Admin)
+
+- Sistem login & autentikasi
+- Manajemen profile admin
+- Manajemen kategori & sub-kategori perkara
+- CRUD perkara (perdata & pidana)
+- Manajemen dokumen perkara
+- Manajemen artikel/berita
+- Pengaturan umum (logo, favicon, social media)
+- Export data ke PDF
+- Dashboard dengan chart data
+
+## Persyaratan
+
+- PHP 8.0 atau lebih baru
 - Composer
-- MySQL or compatible database
-- XAMPP or similar local development environment
+- MySQL 5.7+ atau MariaDB
+- XAMPP atau local development environment serupa
 
-## Installation
+## Instalasi
 
-1. Clone or copy the project into your web root.
-2. Run `composer install` in the project folder.
-3. Copy `env` to `.env` and update database settings.
-4. Configure `app/Config/App.php` if needed.
-5. Start the web server and access the site in your browser.
-
-## Configuration
-
-- Update database settings in `.env`:
+1. Tempatkan project di web root (xampp/htdocs)
+2. Jalankan `composer install` di folder project
+3. Copy file `env` menjadi `.env`
+4. Konfigurasi database di `.env`:
 
 ```env
 database.default.hostname = localhost
-database.default.database = your_database
+database.default.database = nawasena
 database.default.username = root
 database.default.password =
+database.default.DBDriver = MySQLi
 ```
 
-- Set `app.baseURL` in `app/Config/App.php` or `.env`.
+5. Konfigurasi `app.baseURL` di file `.env`:
 
-## Usage
+```env
+app.baseURL = 'http://localhost/nawasena/'
+```
 
-- Open the project in your browser using the configured base URL.
-- Use the built-in controllers and views to navigate the site.
+6. Jalankan migrasi database (jika diperlukan):
 
-## Project Structure
+```bash
+php spark migrate
+```
 
-- `app/Controllers` - application controllers
-- `app/Models` - database models
-- `app/Views` - view templates
-- `app/Config` - application configuration
-- `public` - web root with entry point
+7. Buka browser dan akses project
 
-## Notes
+## Struktur Project
 
-- Use `php spark serve` for local development if you are not using XAMPP.
-- Keep `.env` private and do not commit it to version control.
+```
+app/
+  ├── Config/           - Konfigurasi aplikasi
+  ├── Controllers/      - Business logic
+  │   ├── AdminController.php    - Backend admin
+  │   ├── AuthController.php     - Login & autentikasi
+  │   ├── BlogController.php     - Frontend public
+  ├── Models/           - Database models
+  ├── Views/            - Template views
+  │   ├── frontend/     - Tampilan public
+  │   └── backend/      - Tampilan admin
+  └── Libraries/        - Custom libraries (Auth, Hash)
+
+public/
+  ├── index.php         - Entry point
+  ├── frontend/         - Assets frontend (css, js, images)
+  └── backend/          - Assets backend
+```
+
+## Penggunaan
+
+### Akses Frontend (Public)
+
+- URL: `http://localhost/nawasena/`
+- Berisi halaman berita, putusan, profil, dll
+
+### Akses Backend (Admin)
+
+- URL: `http://localhost/nawasena/admin/login`
+- Login dengan kredensial admin
+- Kelola semua konten dari dashboard
+
+## Catatan Penting
+
+- Jangan commit file `.env` ke repository
+- Gunakan `php spark serve` untuk development (port 8080 default)
+- Upload file media diorganisir dalam folder `public/uploads/`
+- Backup database secara berkala sebelum update
