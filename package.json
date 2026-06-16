@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "dropzone": "^6.0.0-beta.2",
+    "filepond": "^4.31.1",
+    "fine-uploader": "^5.16.2",
+    "pintura": "^0.3.10"
+  }
+}
